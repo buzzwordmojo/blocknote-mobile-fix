@@ -4,7 +4,7 @@ import {
   InlineContentSchema,
   StyleSchema,
 } from "@blocknote/core";
-import { flip, offset } from "@floating-ui/react";
+import { Middleware, flip, offset } from "@floating-ui/react";
 import { FC, useMemo, useRef, useState } from "react";
 
 import { useBlockNoteEditor } from "../../hooks/useBlockNoteEditor";
@@ -32,6 +32,12 @@ const textAlignmentToPlacement = (
 
 export const FormattingToolbarController = (props: {
   formattingToolbar?: FC<FormattingToolbarProps>;
+  /**
+   * Custom Floating UI middleware for positioning the toolbar.
+   * If not provided, defaults to [offset(10), flip()].
+   * Useful for customizing toolbar behavior on mobile devices.
+   */
+  middleware?: Middleware[];
 }) => {
   const divRef = useRef<HTMLDivElement>(null);
 
@@ -79,7 +85,7 @@ export const FormattingToolbarController = (props: {
     3000,
     {
       placement,
-      middleware: [offset(10), flip()],
+      middleware: props.middleware || [offset(10), flip()],
       onOpenChange: (open, _event) => {
         // console.log("change", event);
         if (!open) {
